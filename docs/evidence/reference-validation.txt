@@ -1,0 +1,44 @@
+Sprint 1 supplemental verification — reference environment
+Wed Dec 23 18:12:31 UTC 2026
+Linux x86_64
+gcc (Debian 14.2.0-19) 14.2.0
+PASS syntax: bootstrap.sh
+PASS syntax: build.sh
+PASS syntax: scripts/demo-target.sh
+PASS syntax: scripts/host-demo.sh
+PASS syntax: scripts/install-host-deps.sh
+PASS syntax: scripts/sprint1-board-check.sh
+PASS syntax: scripts/sprint1-check-config.sh
+PASS syntax: scripts/sprint1-host-check.sh
+PASS syntax: scripts/sprint1-network-check.sh
+PASS syntax: scripts/verify-hardware.sh
+PASS recipe file: 10-health-monitor.network
+PASS recipe file: client.c
+PASS recipe file: monitor.h
+PASS recipe file: server.c
+PASS recipe file: monitor.c
+PASS recipe file: LICENSE
+PASS recipe file: health-monitor.service
+PASS license checksum
+PASS expected machine, Poky tag and image selection
+Static configuration checks passed. This is NOT BitBake parsing or a target build.
+mkdir -p out
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror src/server.c src/monitor.c  -pthread  -o out/health-server
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror client/client.c   -o out/health-client
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror tests/test_monitor.c src/monitor.c   -o out/test-monitor
+./out/test-monitor
+PASS: CPU aggregate counters, delta, reset and malformed input
+PASS: memory calculation and invalid fields
+PASS: uptime parsing and non-finite input
+PASS: JSON serialization and bounded output
+python3 tests/test_integration.py
+PASS: TCP reply contains valid live CPU, RAM and uptime
+PASS: compiled C client
+PASS: fragmented request
+PASS: invalid and oversized requests
+PASS: disconnect recovery and 12 queued client requests
+PASS: timestamped log records and two-file size bound
+PASS: idle client timeout and subsequent service
+PASS: graceful SIGTERM shutdown
+PASS: CLI validation
+All Linux-host integration tests passed.

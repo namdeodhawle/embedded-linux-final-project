@@ -1,0 +1,21 @@
+[Unit]
+Description=BeagleBone Linux health monitor
+After=network.target
+
+[Service]
+Type=simple
+User=healthmon
+Group=healthmon
+StateDirectory=health-monitor
+StateDirectoryMode=0750
+ExecStart=/usr/bin/health-server --bind 0.0.0.0 --port 9000 --interval 5 --log /var/lib/health-monitor/health.log --max-log 65536
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

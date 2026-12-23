@@ -1,0 +1,10 @@
+name: Linux host checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - run: bash -n bootstrap.sh build.sh scripts/install-host-deps.sh scripts/host-demo.sh
+      - run: sh -n scripts/verify-hardware.sh

@@ -1,0 +1,29 @@
+=== Sprint 1 host readiness ===
+UTC 2026-12-23 18:12:37
+Linux x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION_ID="13"
+=== Available storage ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vdb         20G  161M   19G   1% /workspace
+=== Host tools ===
+FOUND git
+FOUND make
+FOUND gcc
+FOUND python3
+FOUND tar
+FOUND xz
+FOUND wget
+MISSING gawk
+MISSING chrpath
+MISSING cpio
+MISSING diffstat
+MISSING socat
+MISSING makeinfo
+FOUND unzip
+FOUND zstd
+FOUND openssl
+=== Poky revision ===
+PENDING: run ./bootstrap.sh on the Ubuntu build host.
+WARNING: less than 90 GiB available; free storage before attempting a full build.
+Host not fully ready for Yocto; see warnings above.

@@ -1,0 +1,16 @@
+/poky/
+/build-bbb/
+/downloads/
+/sstate-cache/
+/out/
+*.log
+*.log.1
+*.wic
+*.wic.*
+*.bmap
+*.img
+__pycache__/
+*.pyc
+conf/health-monitor-local.inc
+
+/local-evidence/
