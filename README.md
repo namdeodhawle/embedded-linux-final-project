@@ -2,14 +2,13 @@
 
 Individual embedded Linux project: a C monitor and TCP client, packaged in a custom Yocto Kirkstone image for a BeagleBone Black Rev C. The service collects CPU, memory and uptime, serves JSON status over an isolated Ethernet LAN, and maintains two size-limited log files.
 
-- [Final submission checklist and rubric](SUBMIT_TODAY.md)
-- [Start here: Sprint 3 and final delivery](SPRINT3_START_HERE.md)
 - [Project Overview Wiki](https://github.com/namdeodhawle/embedded-linux-final-project/wiki/Project%E2%80%90Overview) (existing page uses a non-ASCII hyphen)
 - [Schedule Wiki](https://github.com/namdeodhawle/embedded-linux-final-project/wiki/Schedule)
 - [Live GitHub issues](https://github.com/namdeodhawle/embedded-linux-final-project/issues)
-- [End-to-end audit](docs/FINAL_AUDIT.md) · [Sprint 2 report](docs/Sprint-2.md) · [Sprint 3 report](docs/Sprint-3.md)
+- [Sprint 2 report](docs/Sprint-2.md) · [Sprint 3 report](docs/Sprint-3.md)
 - [Wiki and issue publication instructions](docs/Wiki-Publish.md)
 - [Actual reference host transcript](docs/evidence/2026-12-31-final-submission-host-verification.txt)
+- [Demo](https://github.com/namdeodhawle/embedded-linux-final-project/wiki/Namdeo-Dhawle-Final-Project-Video)
 
 ## Native development (Linux host)
 
