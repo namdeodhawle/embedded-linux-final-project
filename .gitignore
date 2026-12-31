@@ -3,6 +3,10 @@
 /downloads/
 /sstate-cache/
 /out/
+SPRINT1_START_HERE.md
+SPRINT2_START_HERE.md
+SPRINT3_START_HERE.md
+SUBMIT_TODAY.md
 *.log
 *.log.1
 *.wic
