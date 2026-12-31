@@ -3,7 +3,9 @@ LICENSE = "MIT"
 require recipes-core/images/core-image-minimal.bb
 
 IMAGE_INSTALL:append = " health-monitor systemd-networkd iproute2"
-IMAGE_FEATURES:append = " ssh-server-dropbear"
+# Keep physical administration on the authenticated serial console.
+# Remove stock development features, including passwordless/root SSH.
+IMAGE_FEATURES:remove = "debug-tweaks allow-empty-password empty-root-password allow-root-login serial-autologin-root ssh-server-dropbear"
 
 # The build helper provides a unique, user-chosen hash in ignored local config.
 # Never commit the password/hash or enable passwordless remote root access.

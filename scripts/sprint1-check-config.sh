@@ -20,7 +20,7 @@ text=recipe.read_text()
 image=root/'meta-health-monitor/recipes-core/images/health-monitor-image.bb'
 assert image.exists()
 assert (root/'meta-health-monitor/conf/layer.conf').is_file()
-local_paths=[root/'src',root/'include',root/'client',root,recipe.parent/'files']
+local_paths=[root/'src',root/'include',root/'client',root/'scripts',root,recipe.parent/'files']
 for name in set(re.findall(r'file://([^\s;"\\]+)', text)):
     assert any((p/name).is_file() for p in local_paths), name
     print('PASS recipe file:', name)
@@ -31,5 +31,8 @@ assert 'MACHINE = "beaglebone-yocto"' in (root/'build.sh').read_text()
 assert 'POKY_TAG=yocto-4.0.17' in (root/'bootstrap.sh').read_text()
 assert 'health-monitor-image' in (root/'build.sh').read_text()
 print('PASS expected machine, Poky tag and image selection')
+assert 'IMAGE_FEATURES:remove = "debug-tweaks allow-empty-password empty-root-password allow-root-login serial-autologin-root ssh-server-dropbear"' in image.read_text()
+assert 'health-target-accept' in text
+print('PASS static serial-only administration and target acceptance installation checks')
 PY
 echo 'Static configuration checks passed. This is NOT BitBake parsing or a target build.'

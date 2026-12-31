@@ -1,69 +1,70 @@
 # BeagleBone Black Embedded Linux Remote Health Monitoring System
 
-> Reference planning draft. Personalize the Wiki and identify your actual contribution. Official Classroom repository and schedule links must be verified.
+## Project goals and motivation
 
-## Project Goals and Motivation
+This individual project provides remote visibility of CPU load, memory utilization and uptime on an embedded Linux board. A C service periodically samples Linux system metrics and records timestamped JSON lines to a bounded log; a remote PC requests a fresh snapshot via TCP on an isolated Ethernet LAN. The Linux image integrates the service with systemd for automatic startup.
 
-A small C application will provide remote visibility into the CPU, RAM and uptime of an unattended embedded Linux device. The BeagleBone Black runs a custom Yocto Linux image; a remote PC requests a JSON status snapshot over a trusted Ethernet LAN. A background sampling thread records timestamped measurements to a size-limited log. The service will launch automatically at system boot. No external sensors or dashboard are needed.
+## Architecture
 
 ```mermaid
 flowchart TD
-    POWER["5V power supply"] --> BOARD["BeagleBone Black Rev C"]
-    MEDIA["microSD: Yocto image"] --> BOARD
-    BOARD --> OS["Yocto Embedded Linux"]
-    OS --> APP["C application: CPU, RAM, uptime"]
-    APP --> LOG["Timestamped log"]
-    APP --> TCP["TCP server"]
-    TCP <-->|"Ethernet / TCP"| PC["Remote PC"]
+  SD["microSD: Yocto image"] --> BBB["BeagleBone Black Rev C"]
+  BBB --> SYS["Linux /proc + systemd"]
+  SYS --> MON["C monitor: CPU, memory, uptime"]
+  MON --> SNAP["Mutex-protected snapshot"]
+  MON --> LOG["Timestamped log + one rotated file"]
+  SNAP --> TCP["TCP STATUS service :9000"]
+  TCP <-->|"Trusted Ethernet LAN"| PC["Linux PC / C client"]
 ```
 
-## Target Build System
+## Target build system
 
-Yocto Kirkstone, machine `beaglebone-yocto`, with a custom `meta-health-monitor` layer and systemd service. The reference implementation pins Poky tag `yocto-4.0.17`. Hardware image validation remains pending.
+Yocto Project Kirkstone (Poky tag `yocto-4.0.17`), `MACHINE = "beaglebone-yocto"`, custom layer `meta-health-monitor`, image recipe `health-monitor-image`, systemd and DHCP Ethernet. Planned build PC: Ubuntu 20.04 x86-64. Administration is through the authenticated serial console; remote monitoring is via TCP. The service runs as the unprivileged healthmon user. No passwordless or remote root administrative access is configured in the final image recipe.
 
-## Hardware Platform
+## Hardware platform
 
-One personally owned BeagleBone Black Rev C (TI AM3358 Cortex-A8, 512 MB RAM, 4 GB eMMC), microSD card, 5 V power supply, Ethernet network and Ubuntu 20.04 x86-64 development computer.
+BeagleBone Black Rev C (ARM Cortex-A8, 512 MB RAM, 4 GB eMMC), microSD, appropriate power supply, Ethernet cable and DHCP-enabled isolated lab LAN, plus a 3.3 V TTL serial adapter or available local console. Keep the existing eMMC intact.
 
-- [BeagleBone hardware reference](https://docs.beagleboard.org/boards/beaglebone/black/)
-- [Yocto BSP reference](https://docs.yoctoproject.org/scarthgap/bsp-guide/bsp.html)
+- [BeagleBone Black hardware manual](https://docs.beagleboard.org/boards/beaglebone/black/)
+- [Yocto 4.0.17 documentation](https://docs.yoctoproject.org/4.0.17/)
 
-## Open Source Projects Used
+## Open source and previous content
 
-No extra third-party library is required beyond the base Yocto/Linux platform, C/POSIX APIs, systemd and existing networking packages. See [Yocto](https://www.yoctoproject.org/), [Linux](https://www.kernel.org/) and [systemd](https://systemd.io/).
+Linux, Yocto, C/POSIX, systemd, and standard networking tools are the project foundations. Earlier course concepts include Makefiles, cross-compilation, sockets and threads. The project source includes AI-assisted reference material; review, test, document personal contributions and follow the course Honor Code. No undocumented assignment-code reuse is claimed.
 
-## Previous Content
+## New content
 
-Apply the earlier assignments' C programming, system interfaces, shell, Makefiles, TCP sockets, POSIX threads, synchronization, cross-compilation and image recipe concepts. The reference code is independently generated rather than copied from an earlier submitted assignment; document actual reuse and attribution.
+CPU delta accounting, MemAvailable memory accounting, uptime parsing, synchronized snapshots, newline-delimited JSON, bounded two-file logging, image integration, host and target acceptance scripts.
 
-## New Content
+## Source organization
 
-Delta-based CPU accounting from Linux counters, memory and uptime parsing, snapshot synchronization, a bounded two-file log, application-specific request/response protocol and repeatable physical target testing.
+[Individual source repository](https://github.com/namdeodhawle/embedded-linux-final-project)
 
-## Shared Material
+- `src/server.c`: program entry point, TCP service and sampler
+- `src/monitor.c`, `include/monitor.h`: metrics and logging
+- `client/client.c`: remote client
+- `tests/`: tests
+- `meta-health-monitor/`: Yocto layer
+- `scripts/`: build, test and demo utilities
 
-Individual project; no other course is assumed. Confirm all reused material and contributions, including AI-assisted reference code, according to the course's Honor Code.
+## Team / shared material
 
-## Source Organization
-
-All application, client, tests, scripts and Yocto configuration are planned in the official project source repository. Current personal working repo: [embedded-linux-final-project](https://github.com/namdeodhawle/embedded-linux-final-project). Update this link to the official Classroom repository if different. No additional application repo is necessary. Add the actual public project-board URL separately.
-
-## Team Members
-
-Individual project; use your own confirmed GitHub account.
+Individual project: GitHub account [namdeodhawle](https://github.com/namdeodhawle). No other student contributions assumed.
 
 ## Schedule
 
-Link to the actual Schedule Wiki page. The proposed effort is 33 hours: 11 hours per sprint.
-
-## Status
-
-Reference C implementation compiles and passes automated Linux host tests; full Yocto build, BeagleBone boot, networking and physical hardware tests have not been verified in the reference environment. Report your own actual test results and code contribution separately.
+[Schedule](https://github.com/namdeodhawle/embedded-linux-final-project/wiki/Schedule) · [Issues](https://github.com/namdeodhawle/embedded-linux-final-project/issues)
 
 ## Sprint 1 update
 
-The reference repository now includes readiness and validation scripts, physical board identity checks and an authenticated Ethernet/SSH verification workflow. Static shell syntax, source paths and the native build/tests were independently rerun successfully in a Debian x86-64 reference environment. The intended Ubuntu 20.04 / BeagleBone target build, board boot and networking still need verification. No change to project objectives or target hardware was made.
+The build plan and static configuration were prepared. GitHub issue #3 reports a board boot but its evidence checklist is incomplete. Record the actual board, architecture, custom OS, image checksum and Ethernet results before considering target prerequisites verified.
 
-Wiki edit message: Update Sprint 1 build and verification plan, reference test results, and next sprint scope.
+## Sprint 2 update
 
-[Schedule](Schedule)
+CPU, RAM, uptime, TCP server/client and bounded timestamped log are implemented in the source package. The reference Linux tests passed ten C unit-test groups and ten Python integration-test groups. Sprint 2 source publication and the student's independent rerun remain to be completed/verified.
+
+## Sprint 3 update
+
+Prepared final image-generation workflow, image/manifest checksum evidence, serial-console target verification, remote client acceptance and restart/reboot test instructions. A stricter final image configuration removes debug-tweaks, passwordless access and SSH server; the existing application protocol is unchanged. The extra seven evidence-validator regression tests passed on the reference host. Full BitBake image generation, actual physical acceptance and the recorded demo remain pending until executed on the student setup.
+
+**Wiki edit reason:** Update Sprint 2 implementation/test status and Sprint 3 workflow; correct machine/source links and accurately identify remaining target evidence.

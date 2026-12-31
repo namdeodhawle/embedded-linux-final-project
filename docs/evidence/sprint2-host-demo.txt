@@ -1,0 +1,35 @@
+make: Nothing to be done for 'all'.
+=== DEVELOPMENT-HOST DEMO (NOT BeagleBone hardware) ===
+Host architecture: x86_64
+$ ./out/health-server --bind 127.0.0.1 --port 19302 --interval 1 [temporary log]
+$ ./out/health-client 127.0.0.1 19302
+{"timestamp":"2026-12-23T19:13:38Z","cpu_percent":1.78,"memory_percent":19.69,"uptime_seconds":5627.54}
+$ ./out/health-client 127.0.0.1 19302
+{"timestamp":"2026-12-23T19:13:40Z","cpu_percent":0.11,"memory_percent":19.69,"uptime_seconds":5629.55}
+$ tail -n 2 [temporary log]
+{"timestamp":"2026-12-23T19:13:39Z","cpu_percent":0.33,"memory_percent":19.70,"uptime_seconds":5628.55}
+{"timestamp":"2026-12-23T19:13:40Z","cpu_percent":0.11,"memory_percent":19.69,"uptime_seconds":5629.55}
+$ make test
+./out/test-monitor
+PASS: strict counter tokens, overflow and guest accounting
+PASS: CPU aggregate counters, delta, reset and malformed input
+PASS: negative, duplicate, wrong-unit and zero-available memory counters
+PASS: memory calculation and invalid fields
+PASS: uptime rejects malformed and negative input
+PASS: uptime parsing and non-finite input
+PASS: JSON serialization and bounded output
+PASS: JSON rejects non-finite and out-of-range metrics
+PASS: exact log boundary, repeated rotation and oversized-record rejection
+PASS: log errors for symlink, missing directory and FIFO
+python3 tests/test_integration.py
+PASS: TCP reply contains valid live CPU, RAM and uptime
+PASS: compiled C client
+PASS: fragmented request
+PASS: CRLF and first-line framing
+PASS: invalid and oversized requests
+PASS: disconnect recovery and 12 queued client requests
+PASS: timestamped log records and two-file size bound
+PASS: idle client timeout and subsequent service
+PASS: graceful SIGTERM shutdown
+PASS: CLI validation (server and client)
+All Linux-host integration tests passed.

@@ -1,3 +1,5 @@
+> Historical sprint material. For the final configuration and acceptance, use [SPRINT3_START_HERE.md](../SPRINT3_START_HERE.md). The final image does not enable remote SSH; it uses authenticated serial-console administration and a separate Ethernet client.
+
 # GitHub issue drafts — Sprint 1 and Sprint 2
 
 Create these in your **official individual Classroom repository**, assign each issue solely to your own GitHub account, set the corresponding sprint label/milestone and link dependencies using real issue numbers. Planning IDs are not actual GitHub issue numbers.

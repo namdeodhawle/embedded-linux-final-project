@@ -1,49 +1,37 @@
-# Project Schedule — 33 planned hours
+# Schedule — Sprint 3 delivery checkpoint
 
-This worksheet describes planned work, not completed sprint evidence. Create real GitHub issues in the official Classroom repo, assign them to yourself, link each dependency in both directions and update status from actual work. Replace placeholder IDs with real links; add the public Project-Schedule board URL.
+[Project Overview](https://github.com/namdeodhawle/embedded-linux-final-project/wiki/Project%E2%80%90Overview) · [Issues](https://github.com/namdeodhawle/embedded-linux-final-project/issues)
 
-| Sprint | Planned scope | Effort |
-| --- | --- | ---: |
-| 1 | Yocto environment, board configuration, image, boot and Ethernet | 11 h |
-| 2 | Monitoring service, client and diagnostic logs | 11 h |
-| 3 | Integration, hardware acceptance, demo | 11 h |
-| **Total** | | **33 h** |
+Student: namdeodhawle (individual). Estimated effort, not actual time spent: 11 hours per sprint (33 total). Add the real public Project-Schedule board URL if the course requires it; no board URL has been verified.
 
-## Issue templates and definitions of done
+| Sprint | Objective | Est. hours | Status at review |
+|---|---|---:|---|
+| 1 | Host, BSP/image, board and network | 11 | Three closed issues; board evidence incomplete; Ethernet issue missing |
+| 2 | Monitoring, TCP and logs | 11 | Reference implementation passes; two overlapping closed issues, logging issue open; source not yet visibly published |
+| 3 | Image integration, target acceptance and final demo | 11 | Code/docs prepared locally; target build and tests pending; Wiki update issue open |
 
-| ID | Sprint | Title | Hours | Depends on | Blocks | Definition of Done |
-| --- | --- | --- | ---: | --- | --- | --- |
-| S1-A | 1 | Prepare Yocto build environment | 3 | None | S1-B | Record host OS, pinned revision and successful environment setup. Commit setup scripts. |
-| S1-B | 1 | Configure BSP and build baseline image | 4 | S1-A | S1-C | Commit target configuration/layer; record successful BitBake result and image artifact. |
-| S1-C | 1 | Boot custom image on physical board | 2 | S1-B | S1-D | Confirm model, ARM architecture and custom Linux image on the board. Record boot evidence. |
-| S1-D | 1 | Verify network and remote access | 2 | S1-C | S3-B | Verify Ethernet addressing and PC communication; document SSH/console and output. |
-| S2-A | 2 | Implement CPU, memory and uptime metrics | 4 | None | S2-B | Commit monitor module; verify CPU delta math, memory calculations, uptime parsing and host unit tests. |
-| S2-B | 2 | Implement TCP server and client | 5 | S2-A | S3-A | Commit service/client; verify valid reply, malformed input, timeout, queued clients, disconnect recovery and graceful shutdown. |
-| S2-C | 2 | Implement bounded log and host tests | 2 | S2-A | S3-A | Commit logger/tests; verify timestamped JSON records and rotation size limits. |
-| S3-A | 3 | Integrate service into Yocto and auto-start | 4 | S2-B, S2-C, S1-B | S3-B | Build target image; verify installed executables and service enabled. |
-| S3-B | 3 | Verify service on physical BeagleBone | 5 | S1-D, S3-A | S3-C | Record board reboot, autostart, remote TCP response, log tail and restart behavior. |
-| S3-C | 3 | Record demo and publish test results | 2 | S3-B | None | Publish actual demo URL and verified sprint results; reconcile schedule and issues. |
+## Actual issue mapping and planned work
 
-## Issue status and schedule updates
+| Task | Issue | Hours | Blocked by | Actual review status / action |
+|---|---|---:|---|---|
+| S1-A Host | [#1](https://github.com/namdeodhawle/embedded-linux-final-project/issues/1) | 3 | None | Closed; verify real readiness evidence |
+| S1-B BSP build | [#2](https://github.com/namdeodhawle/embedded-linux-final-project/issues/2) | 4 | #1 | Closed; confirm successful image build evidence |
+| S1-C Board boot | [#3](https://github.com/namdeodhawle/embedded-linux-final-project/issues/3) | 2 | #2 | Closed; incomplete DoD; keep verified scope or reopen/link follow-on |
+| S1-D Ethernet | Create | 2 | #3, S3-A | Missing; include physical LAN and remote client checks |
+| S2-A Metrics | [#4](https://github.com/namdeodhawle/embedded-linux-final-project/issues/4), [#5](https://github.com/namdeodhawle/embedded-linux-final-project/issues/5) | 4 | None | Both closed; duplicate scope; designate canonical #4 and link #5 |
+| S2-B TCP | Create | 5 | #4 | Host tests pass; publish code, rerun and link evidence |
+| S2-C Logging | [#6](https://github.com/namdeodhawle/embedded-linux-final-project/issues/6) | 2 | #4 | Open; host rotation tests pass; close verified scope after student verification |
+| S3-H Host integration / native verification | Create | — | #4, #6, S2-B | Reference tests pass; publish and personally verify |
+| S3-A Image | Create | 4 | #1, #2, S2-B, #6, S3-H | Final build scripts prepared; successful image and manifest required |
+| S3-B Hardware acceptance | Create | 5 | #3, S1-D, S3-A | Pending target execution |
+| S3-C Demo and publication | [#7](https://github.com/namdeodhawle/embedded-linux-final-project/issues/7) + demo issue if separate | 2 | S3-B for final completion | Wiki issue open, demo recording pending |
 
-All issue status, assignees, dates, blockers and URLs must reflect your real project. The ID labels above are planning identifiers, not GitHub issue numbers. The reference package has host-test results, not student hardware results.
+Assign each issue solely to namdeodhawle. Replace "Create" with real issue URLs after creation; remove duplicate effort and keep task dependencies explicit. Only close work after the actual definition of done and evidence are recorded. For partial tasks, close only verified scope and create a linked follow-on issue for unfinished work.
 
-For each resolved issue, edit the issue description to match the work actually completed. Verify its DoD, add a comment with the relevant commit and tests, and close it only when verified. If partial, redefine the completed portion accurately and link a new follow-on issue for the unfinished part. Assign the next sprint's issues to yourself.
+[Full issue descriptions and closure guidance](https://github.com/namdeodhawle/embedded-linux-final-project/blob/main/docs/Sprint-3-Issues.md)
 
-## Sprint 1 checkpoint
+**Wiki edit reason:** Reconcile real issue IDs, Sprint 2 tests and Sprint 3 remaining image/board/demo dependencies.
 
-Status below reflects the **reference package**, not verified student-host or target execution. Review and rerun before closing issues. Replace IDs with actual GitHub links and add the actual dates.
+## Final follow-on work
 
-| Task | Reference status | Open dependency / blocker |
-|---|---|---|
-| S1-A | Setup helper and readiness script prepared; shell syntax verified | Actual Ubuntu dependency installation and pinned checkout pending |
-| S1-B | Configuration and local-file static checks passed | S1-A and full BitBake build/artifact pending |
-| S1-C | Hardware identity script prepared | S1-B; physical microSD boot pending |
-| S1-D | Network verification script prepared | S1-C; real Ethernet/SSH test pending |
-| S2-A | Upcoming | Review existing reference code and verify on student host |
-| S2-B | Upcoming | S2-A |
-| S2-C | Upcoming | S2-A |
-
-If the planned original DoD can't be completed, split verified configuration/static-test work from outstanding build and hardware tasks, link the new follow-on issue and update its blockers. Use [Sprint 1 report](Sprint-1) if a corresponding Wiki page is created; otherwise link to the committed docs/Sprint-1.md in the actual repository.
-
-The public Classroom repo, board/project URL, actual dates, assignees, commit URLs and issue links must be filled by the student. No issue is represented as closed solely because the reference package exists.
+The supplied Sprint 3 rubric requests the individual repository link, code, updated Wiki/Schedule and issue traceability. After the actual Wiki and source verification, close their verified issue scopes and reference open final image/board acceptance issues. Update all IDs and statuses after creating/closing the real issues. See [final issue drafts](https://github.com/namdeodhawle/embedded-linux-final-project/blob/main/docs/FINAL_ISSUE_COPY_PASTE.md).

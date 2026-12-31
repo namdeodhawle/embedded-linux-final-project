@@ -1,0 +1,80 @@
+=== Sprint 2: native Linux verification (NOT target hardware) ===
+UTC 2026-12-31 14:31:06
+Linux x86_64
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION_ID="13"
+gcc (Debian 14.2.0-19) 14.2.0
+Python 3.12.16
+$ make clean
+rm -rf out
+$ make test
+mkdir -p out
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror src/server.c src/monitor.c  -pthread  -o out/health-server
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror client/client.c   -o out/health-client
+cc -Iinclude -O2 -g -std=c11 -Wall -Wextra -Wpedantic -Werror tests/test_monitor.c src/monitor.c   -o out/test-monitor
+./out/test-monitor
+PASS: strict counter tokens, overflow and guest accounting
+PASS: CPU aggregate counters, delta, reset and malformed input
+PASS: negative, duplicate, wrong-unit and zero-available memory counters
+PASS: memory calculation and invalid fields
+PASS: uptime rejects malformed and negative input
+PASS: uptime parsing and non-finite input
+PASS: JSON serialization and bounded output
+PASS: JSON rejects non-finite and out-of-range metrics
+PASS: exact log boundary, repeated rotation and oversized-record rejection
+PASS: log errors for symlink, missing directory and FIFO
+python3 tests/test_integration.py
+PASS: TCP reply contains valid live CPU, RAM and uptime
+PASS: compiled C client
+PASS: fragmented request
+PASS: CRLF and first-line framing
+PASS: invalid and oversized requests
+PASS: disconnect recovery and 12 queued client requests
+PASS: timestamped log records and two-file size bound
+PASS: idle client timeout and subsequent service
+PASS: graceful SIGTERM shutdown
+PASS: CLI validation (server and client)
+All Linux-host integration tests passed.
+$ ./scripts/sprint1-check-config.sh
+PASS syntax: bootstrap.sh
+PASS syntax: build.sh
+PASS syntax: scripts/demo-target.sh
+PASS syntax: scripts/host-demo.sh
+PASS syntax: scripts/install-host-deps.sh
+PASS syntax: scripts/sprint1-board-check.sh
+PASS syntax: scripts/sprint1-check-config.sh
+PASS syntax: scripts/sprint1-host-check.sh
+PASS syntax: scripts/sprint1-network-check.sh
+PASS syntax: scripts/sprint2-verify.sh
+PASS syntax: scripts/sprint3-accept.sh
+PASS syntax: scripts/sprint3-build.sh
+PASS syntax: scripts/sprint3-image-evidence.sh
+PASS syntax: scripts/sprint3-target-accept.sh
+PASS syntax: scripts/sprint3-verify.sh
+PASS syntax: scripts/verify-hardware.sh
+PASS recipe file: monitor.c
+PASS recipe file: health-monitor.service
+PASS recipe file: 10-health-monitor.network
+PASS recipe file: client.c
+PASS recipe file: sprint3-target-accept.sh
+PASS recipe file: LICENSE
+PASS recipe file: server.c
+PASS recipe file: monitor.h
+PASS license checksum
+PASS expected machine, Poky tag and image selection
+PASS static serial-only administration and target acceptance installation checks
+Static configuration checks passed. This is NOT BitBake parsing or a target build.
+Sprint 2 native and static configuration verification passed.
+test_boolean (__main__.ValidationTests.test_boolean) ... ok
+test_invalid_timestamp (__main__.ValidationTests.test_invalid_timestamp) ... ok
+test_no_timestamp_progress (__main__.ValidationTests.test_no_timestamp_progress) ... ok
+test_no_uptime_progress (__main__.ValidationTests.test_no_uptime_progress) ... ok
+test_nonfinite (__main__.ValidationTests.test_nonfinite) ... ok
+test_out_of_range (__main__.ValidationTests.test_out_of_range) ... ok
+test_valid (__main__.ValidationTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.440s
+
+OK
+=== Sprint 3 native / static verification PASSED; BitBake and board not tested ===

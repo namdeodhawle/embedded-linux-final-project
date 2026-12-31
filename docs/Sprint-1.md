@@ -1,3 +1,5 @@
+> Historical sprint material. For the final configuration and acceptance, use [SPRINT3_START_HERE.md](../SPRINT3_START_HERE.md). The final image does not enable remote SSH; it uses authenticated serial-console administration and a separate Ethernet client.
+
 # Sprint 1 status — build and hardware preparation
 
 ## Scope

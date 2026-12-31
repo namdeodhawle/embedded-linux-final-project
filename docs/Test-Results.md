@@ -1,26 +1,32 @@
-# Reference implementation verification
+# Sprint 2 verification report
 
-The reference code was compiled and tested in an x86-64 Linux development environment. These results describe the reference environment, not the student's Ubuntu PC or BeagleBone Black.
+**Reference environment:** Debian GNU/Linux 13, Linux x86_64, GCC 14.2.0, Python 3.12.16. This is not a physical BeagleBone or the student's Ubuntu PC.
 
 | Check | Result |
-| --- | --- |
-| GCC native compile with strict warnings and -Werror | PASS |
-| CPU counter delta, malformed counters and reset handling | PASS |
-| Memory parsing and invalid values | PASS |
-| Uptime parser and non-finite values | PASS |
-| Bounded JSON formatting | PASS |
-| Live metric TCP request/response | PASS |
+|---|---|
+| Strict C11 compile, warnings as errors | PASS |
+| Strict counter parsing, overflow and guest accounting | PASS |
+| CPU counter delta, reset and malformed input | PASS |
+| Memory negative, duplicate, unit and zero-available fields | PASS |
+| Memory calculations and invalid fields | PASS |
+| Uptime malformed and negative input | PASS |
+| Uptime and non-finite input | PASS |
+| JSON serialization and bounded output | PASS |
+| JSON finite/range validation | PASS |
+| Exact log threshold, repeated rotation and oversized record | PASS |
+| Symlink, missing directory and FIFO errors | PASS |
+| TCP live JSON metrics | PASS |
 | Compiled C client | PASS |
 | Fragmented request | PASS |
-| Invalid/oversized requests | PASS |
-| Disconnect recovery and queued clients | PASS |
-| Log content and two-file rotation | PASS |
-| Idle client timeout | PASS |
+| CRLF and first-line framing | PASS |
+| Invalid and oversized requests | PASS |
+| Disconnect recovery and 12 queued requests | PASS |
+| Timestamped logs and two-file bounds | PASS |
+| Idle client timeout and recovery | PASS |
 | Graceful SIGTERM | PASS |
-| CLI invalid port | PASS |
-| Full target BitBake build | NOT RUN |
-| ARM cross-compilation and image boot | NOT RUN |
-| BeagleBone Black Rev C TCP, SSH and auto-start | NOT RUN |
-| Official course grading | NOT RUN |
+| Server and client port validation | PASS |
+| Shell syntax, recipe source paths, license hash, target selection | PASS (static only) |
+| Full BitBake build, ARM cross-compilation, .wic image | NOT RUN |
+| Physical board boot, Ethernet and auto-start | NOT RUN |
 
-Actual reference host output: [host-demo-output.txt](host-demo-output.txt). Run `make test` in your own environment and record your verified results. The target metadata was authored for Kirkstone, but has not been validated by BitBake in this environment (no Poky/BitBake toolchain or physical target).
+Actual execution: [reference transcript](evidence/sprint2-reference-verification.txt). Rerun scripts/sprint2-verify.sh on your Ubuntu host. Do not describe the reference tests as personally performed or as target tests.

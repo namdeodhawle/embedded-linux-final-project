@@ -2,6 +2,7 @@
 """Linux-host integration tests. These are not BeagleBone hardware tests."""
 import concurrent.futures
 import json
+from datetime import datetime
 import os
 from pathlib import Path
 import socket
@@ -24,7 +25,7 @@ def request(port, payload=b"STATUS\n"):
 
 def check_sample(data):
     row = json.loads(data)
-    assert row["timestamp"].endswith("Z")
+    datetime.strptime(row["timestamp"], "%Y-%m-%dT%H:%M:%SZ")
     assert 0 <= row["cpu_percent"] <= 100
     assert 0 <= row["memory_percent"] <= 100
     assert row["uptime_seconds"] >= 0
@@ -63,8 +64,17 @@ def main():
                 s.sendall(b"STA")
                 time.sleep(.05)
                 s.sendall(b"TUS\n")
-                check_sample(s.recv(512))
+                data = b""
+                while not data.endswith(b"\n"):
+                    chunk = s.recv(512)
+                    if not chunk:
+                        break
+                    data += chunk
+                check_sample(data)
             print("PASS: fragmented request")
+            check_sample(request(port, b"STATUS\r\n"))
+            check_sample(request(port, b"STATUS\nSTATUS\n"))
+            print("PASS: CRLF and first-line framing")
             assert request(port, b"HELLO\n").startswith(b"ERROR")
             assert request(port, b"x"*31).startswith(b"ERROR")
             print("PASS: invalid and oversized requests")
@@ -102,7 +112,10 @@ def main():
                 print(out, err)
     assert subprocess.run([str(ROOT/"out/health-server"), "--port", "0"],
                           capture_output=True).returncode == 2
-    print("PASS: CLI validation")
+    for invalid in ("0", "65536", "-1", "not-a-port"):
+        assert subprocess.run([str(ROOT/"out/health-client"), "127.0.0.1", invalid],
+                              capture_output=True).returncode == 2
+    print("PASS: CLI validation (server and client)")
     print("All Linux-host integration tests passed.")
 
 if __name__ == "__main__":

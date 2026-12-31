@@ -108,7 +108,12 @@ static void serve_client(int fd, struct shared_state *s)
         if (n < 0 && (errno == EAGAIN || errno == EINTR)) continue;
         if (n <= 0) return;
         used += (size_t)n;
-        complete = memchr(req, '\n', used) != NULL;
+        char *newline = memchr(req, '\n', used);
+        if (newline) {
+            /* Frame the first line independent of TCP packet boundaries. */
+            used = (size_t)(newline - req) + 1;
+            complete = 1;
+        }
     }
     const char *reply = "ERROR invalid request\n";
     if (complete && ((used == 7 && memcmp(req, "STATUS\n", 7) == 0) ||
